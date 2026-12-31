@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You — Workcraft</title><link rel="stylesheet" href="../assets/css/style.css"></head><body>
+<section><div class="wrap" style="text-align:center;padding-top:80px">
+<div style="font-size:80px">🎉</div><h2 id="msg">Thank You!</h2><p class="sub" id="detail"></p>
+<a class="btn" href="store.html">Continue Shopping</a> <a class="btn ghost" href="../index.html">Go Home</a>
+</div></section>
+<script>
+const type=new URLSearchParams(location.search).get('type');
+if(type==='order'){document.getElementById('msg').textContent='Order Placed Successfully!';document.getElementById('detail').textContent='Your dummy order is confirmed. In a live store, you would now get an SMS and email with tracking.';}
+else if(type==='checklist'){document.getElementById('msg').textContent='Your Checklist Is On Its Way!';document.getElementById('detail').textContent='Check your inbox for the free Ergonomic Desk Checklist PDF.';}
+else{document.getElementById('msg').textContent='Your Free Desk Audit Is Booked!';document.getElementById('detail').textContent='Our setup expert will call you within 24 hours. Keep a photo of your current desk ready!';}
+</script></body></html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Workcraft</title><link rel="stylesheet" href="../assets/css/style.css"></head><body>
+<header><div class="nav"><a class="logo" href="../index.html">Work<span>craft</span></a><nav><a href="store.html">Continue Shopping</a></nav></div></header>
+<section><div class="wrap split"><div><h2>Checkout</h2><p class="sub">Dummy checkout for testing — no real payment is taken.</p>
+<form onsubmit="placeOrder(event)">
+<label>Full Name</label><input required placeholder="Your name">
+<label>Phone Number</label><input required type="tel" placeholder="+91">
+<label>City</label><input required placeholder="Your city">
+<label>Address</label><textarea required placeholder="Full address with PIN code"></textarea>
+<label>Payment Method</label><select id="pay"><option>Cash on Delivery (COD)</option><option>Razorpay — UPI / Card / NetBanking (Dummy)</option></select>
+<button class="btn" type="submit">Place Order</button></form></div>
+<div class="card"><h3>Order Summary</h3><div id="summary"></div></div></div></section>
+<script>
+let cart=JSON.parse(localStorage.getItem('workcraft_cart')||'[]');
+let total=cart.reduce((s,p)=>s+p.price,0);
+document.getElementById('summary').innerHTML=cart.length?cart.map(p=>`<p>${p.name} — <b>₹${p.price.toLocaleString('en-IN')}</b></p>`).join('')+`<hr><p>Shipping: <b>FREE</b></p><p style="font-size:20px">Total: <b>₹${total.toLocaleString('en-IN')}</b></p>`:'<p>Your cart is empty. <a href="store.html">Go to store</a></p>';
+function placeOrder(e){e.preventDefault();localStorage.removeItem('workcraft_cart');location.href='thank-you.html?type=order';}
+</script></body></html>

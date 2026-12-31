@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store — Workcraft</title><link rel="stylesheet" href="../assets/css/style.css"></head><body>
+<header><div class="nav"><a class="logo" href="../index.html">Work<span>craft</span></a>
+<nav><a href="../index.html">Home</a><a href="store.html">Store</a><a href="consultation.html">Free Desk Audit</a><a href="blog.html">Blog</a><a href="about.html">About & Contact</a></nav>
+<a class="btn" href="checkout.html">Cart <span class="cart-count">0</span></a></div></header>
+
+<section><div class="wrap"><h2>Workcraft Store</h2><p class="sub">Free shipping · COD available · 7-day returns · 1-year warranty</p><div class="grid" id="products"></div></div></section>
+
+<footer><div class="wrap"><div><b>Workcraft</b><p>Desk gear for focus, comfort and play.</p></div><div><p>© 2026 Workcraft. Made in India.</p></div></div></footer>
+<script>
+const products=[
+{name:'Phantom Mechanic Keyboard',price:2999,old:4499,emoji:'⌨️',desc:'Hot-swappable switches, aluminium frame, RGB backlight.',variants:['Black','White','Retro']},
+{name:'Phantom Mouse',price:1399,old:1999,emoji:'🖱️',desc:'26K DPI, 58g ultralight, tri-mode wireless.',variants:['Black','White']},
+{name:'Phantom Smooth Mouse Pad',price:399,old:699,emoji:'🖼️',desc:'Micro-weave surface, stitched edges, XL size.',variants:['M','XL']},
+{name:'Gaming Headphone',price:3299,old:4999,emoji:'🎧',desc:'50mm drivers, detachable mic, memory-foam cushions.',variants:['Black','Black/Orange']},
+{name:'ErgoFlow Laptop Stand',price:1499,old:2199,emoji:'💻',desc:'Aluminium stand, 6 height levels, foldable.',variants:['Silver','Grey']},
+{name:'CloudRest Wrist Rest',price:599,old:899,emoji:'☁️',desc:'Memory-foam wrist support for keyboard and mouse.',variants:['Black','Grey']},
+{name:'GlowBar Monitor Light',price:1999,old:2999,emoji:'💡',desc:'Screen light bar, auto-dimming, no glare.',variants:['Black']},
+{name:'CableNest Organiser Kit',price:499,old:799,emoji:'🧲',desc:'Magnetic cable clips and desk cable tray.',variants:['Black','White']}
+];
+let cart=JSON.parse(localStorage.getItem('workcraft_cart')||'[]');
+function save(){localStorage.setItem('workcraft_cart',JSON.stringify(cart));document.querySelector('.cart-count').textContent=cart.length;}
+function addToCart(i){cart.push(products[i]);save();alert(products[i].name+' added to cart!');}
+function buyNow(i){cart=[products[i]];save();location.href='checkout.html';}
+document.getElementById('products').innerHTML=products.map((p,i)=>`
+<div class="card"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p>${p.desc}</p>
+<label>Variant</label><select>${p.variants.map(v=>`<option>${v}</option>`).join('')}</select>
+<div class="price">₹${p.price.toLocaleString('en-IN')} <span class="old">₹${p.old.toLocaleString('en-IN')}</span></div>
+<button class="btn ghost" onclick="addToCart(${i})">Add to Cart</button> <button class="btn" onclick="buyNow(${i})">Buy Now</button></div>`).join('');
+save();
+</script></body></html>
